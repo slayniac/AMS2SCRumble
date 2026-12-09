@@ -23,6 +23,8 @@ It reads the game's shared memory (Project CARS 2 format) and plays effects such
 
 Settings are saved automatically to `%APPDATA%\AMS2SCRumble\settings.json`.
 
+NOTE: The default settings are set up to be used alongside the game's native rumble! That's why many "Rumble" settings are set to 0%. If you want, you can disable the ingame rumble completely and use these settings instead.
+
 ## Building
 
 Requires the .NET 10 SDK on Windows.
