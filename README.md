@@ -39,3 +39,6 @@ The second command creates a self-contained `publish/AMS2SCRumble.exe`.
 The 2026 Steam Controller's haptics protocol is undocumented. The report layouts follow SDL's driver and were verified by testing on real hardware.
 
 This is a fan project, not affiliated with Valve or Reiza Studios.
+
+<img width="874" height="1051" alt="screenshot" src="https://github.com/user-attachments/assets/2f967cdc-2fa0-4122-bda7-2a875deb661b" />
+
