@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+publish/
+
+# IDE state (Rider / Visual Studio)
+.idea/
+.vs/
+*.user
+*.DotSettings.user
+
+# Leftovers from the original UWP project template (not part of the build)
+AMS2SCRumble/App.xaml
+AMS2SCRumble/App.xaml.cs
+AMS2SCRumble/MainPage.xaml
+AMS2SCRumble/MainPage.xaml.cs
+AMS2SCRumble/Package.appxmanifest
+AMS2SCRumble/Assets/
+AMS2SCRumble/Properties/AssemblyInfo.cs
+AMS2SCRumble/Properties/Default.rd.xml
+
+# Signing keys must never be committed
+*.pfx

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>AMS2SCRumble</RootNamespace>
+    <AssemblyName>AMS2SCRumble</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <!-- Leftovers from the original UWP template (unused; safe to delete). -->
+  <ItemGroup>
+    <Compile Remove="App.xaml.cs;MainPage.xaml.cs;Properties\**" />
+    <None Remove="App.xaml;MainPage.xaml;Package.appxmanifest;TemporaryKey.pfx;Assets\**;Properties\**" />
+    <Page Remove="App.xaml;MainPage.xaml" />
+    <ApplicationDefinition Remove="App.xaml" />
+  </ItemGroup>
+
+</Project>
