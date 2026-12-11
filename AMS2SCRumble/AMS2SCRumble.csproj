@@ -10,6 +10,7 @@
     <RootNamespace>AMS2SCRumble</RootNamespace>
     <AssemblyName>AMS2SCRumble</AssemblyName>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <!-- Leftovers from the original UWP template (unused; safe to delete). -->

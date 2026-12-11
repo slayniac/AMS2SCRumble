@@ -61,6 +61,10 @@ public sealed class HapticEngine : IDisposable
     /// </summary>
     private readonly record struct Kick(EffectId? Id, float Freq, float Left, float Right, double Start, double Until, double Hold = 1.0, bool IsTest = false)
     {
+        /// <summary>The trackpads stop this long after the start (they need no spin-up like the motors).</summary>
+        public double PadSeconds => Id is { } id ? PadDuration(id) : double.PositiveInfinity;
+
+
         public float Envelope(double now)
         {
             double p = (now - Start) / Math.Max(Until - Start, 1e-3);
@@ -69,8 +73,21 @@ public sealed class HapticEngine : IDisposable
     }
     private readonly List<Kick> _kicks = new();
 
+    /// <summary>
+    /// How long a one-shot effect's trackpad part lasts. Shorter than the rumble for the gear shift,
+    /// whose 150 ms kick felt like a drawn-out buzz on the pads; ~2 pulses at 35 Hz stays a crisp tick.
+    /// </summary>
+    private static double PadDuration(EffectId id) => id switch
+    {
+        EffectId.GearShift => 0.06,
+        _ => double.PositiveInfinity,
+    };
+
     /// <summary>Lowest motor level that still spins the motors; weaker non-zero output is lifted to it.</summary>
     private const float MotorFloor = 0.08f;
+
+    /// <summary>Off-road starts above this speed (m/s, ~7 km/h) and reaches full strength at the second.</summary>
+    private const float OffRoadMinSpeed = 2f, OffRoadFullSpeed = 20f;
 
     // Effect state
     private int _lastGear = int.MinValue;
@@ -190,9 +207,11 @@ public sealed class HapticEngine : IDisposable
             float env = k.Envelope(now);
             if (k.Id is { } id)
             {
-                bool padPhase = now - k.Start < TestPhaseSeconds;
+                double age = now - k.Start;
+                bool padPhase = age < TestPhaseSeconds;
+                bool padsOn = (!k.IsTest || padPhase) && age < k.PadSeconds;
                 Emit(id, k.Freq, k.Left * env, k.Right * env,
-                    rumble: !k.IsTest || !padPhase, pads: !k.IsTest || padPhase);
+                    rumble: !k.IsTest || !padPhase, pads: padsOn);
             }
             else
             {
@@ -402,9 +421,11 @@ public sealed class HapticEngine : IDisposable
         }
 
         // --- Off-road: side(s) with wheels in the dirt ------------------------------------------
-        if ((rough[L] > 0 || rough[R] > 0) && speed > 1)
+        if ((rough[L] > 0 || rough[R] > 0) && speed > OffRoadMinSpeed)
         {
-            float baseLevel = Math.Clamp(speed / 15f, 0, 1);
+            // Squared ramp: barely there while crawling through the dirt, full from ~72 km/h.
+            float x = Math.Clamp((speed - OffRoadMinSpeed) / (OffRoadFullSpeed - OffRoadMinSpeed), 0, 1);
+            float baseLevel = x * x;
             float offL = rough[L] > 0 ? baseLevel * (0.5f + 0.25f * rough[L]) : 0;
             float offR = rough[R] > 0 ? baseLevel * (0.5f + 0.25f * rough[R]) : 0;
             Emit(EffectId.OffRoad, 40 + 60 * (float)_rng.NextDouble(), offL, offR);

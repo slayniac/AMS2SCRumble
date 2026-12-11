@@ -46,7 +46,7 @@ public static class Effects
         new(EffectId.RevLimiter,  "Rev limiter",  "Hard on/off stutter on the limiter", null,
             0.00f, Hid.PadStyle.Pulses, 0.2f, 30, SideMode.Left),
         new(EffectId.GearShift,   "Gear shift",   "Short thump on every gear change", "Upshift right, downshift left (paddle layout)",
-            0.20f, Hid.PadStyle.Pulses, 0.5f, 35, SideMode.Right),
+            0.20f, Hid.PadStyle.Pulses, 0.5f, 35),
         new(EffectId.Suspension,  "Suspension",   "Follows the suspension as it compresses and rebounds: compression hits harder; trackpad low for compression, higher for rebound", "Each side from its own suspension",
             0.50f, Hid.PadStyle.Pulses, 0.0f, 50),
         new(EffectId.Kerbs,       "Kerbs",        "Throb that follows the stripes, faster with speed", "Side whose wheels are on the kerb",
